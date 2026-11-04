@@ -2858,6 +2858,29 @@ a:hover .cyber-glitch-icon,
   transform: translateY(-2px);
 }
 
+.cyber-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.form-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  margin: 16px 0 0;
+  min-height: 1.2em;
+  text-align: left;
+}
+
+.form-status.ok {
+  color: #00ff88;
+}
+
+.form-status.err {
+  color: #ff4d6d;
+}
+
 /* Cyber Footer */
 .cyber-footer {
   background: #020403 !important;
