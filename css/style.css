@@ -1736,14 +1736,20 @@ GAME PORTFOLIO FINAL FIX + ENHANCEMENTS
 }
 
 .gallery-page {
-  background: white;
-  padding: 80px;
-  min-height: 100vh;
+  background-color: #040806 !important;
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px) !important;
+  background-size: 40px 40px !important;
+  padding: 60px 24px 80px 24px !important;
+  min-height: 80vh !important;
+  border-top: 1px solid rgba(0, 255, 136, 0.2);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.2);
 }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
   max-width: 1200px;
   margin: auto;
@@ -1751,15 +1757,20 @@ GAME PORTFOLIO FINAL FIX + ENHANCEMENTS
 
 .gallery-grid img {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 255, 136, 0.2) !important;
+  background: #080e0a;
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .gallery-grid img:hover {
-  transform: scale(1.05);
+  transform: translateY(-4px) scale(1.02) !important;
+  border-color: #00ff88 !important;
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.35) !important;
 }
 
 .back-btn {

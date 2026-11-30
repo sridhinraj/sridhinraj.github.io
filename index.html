@@ -233,32 +233,67 @@
 
   <script>
 
-    function openGallery(id) {
+    let activeGalleryOrigin = "graphic-design";
 
-      if (document.getElementById("graphic-design")) {
-        document.getElementById("graphic-design").style.display = "none";
-      }
-      if (document.getElementById("motion-graphics")) {
-        document.getElementById("motion-graphics").style.display = "none";
-      }
-      document.getElementById(id).style.display = "block";
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openGallery(id, origin) {
+      activeGalleryOrigin = origin || "graphic-design";
 
-    }
+      const targetGallery = document.getElementById(id);
+      if (!targetGallery) return;
 
-    function closeGallery() {
+      // Hide category overviews
+      const gd = document.getElementById("graphic-design");
+      const mg = document.getElementById("motion-graphics");
+      if (gd) gd.style.display = "none";
+      if (mg) mg.style.display = "none";
 
-      if (document.getElementById("graphic-design")) {
-        document.getElementById("graphic-design").style.display = "block";
-      }
-      if (document.getElementById("motion-graphics")) {
-        document.getElementById("motion-graphics").style.display = "block";
-      }
-
-      document.querySelectorAll(".gallery-page").forEach(g => {
+      // Hide all other gallery pages
+      document.querySelectorAll(".gallery-page").forEach(function(g) {
         g.style.display = "none";
       });
 
+      // Show the selected gallery
+      targetGallery.style.display = "block";
+
+      // Smoothly scroll directly to the opened gallery (compensating for navbar)
+      setTimeout(function() {
+        const navbar = document.getElementById("main-nav");
+        const navOffset = navbar ? (navbar.offsetHeight + 20) : 85;
+        const rect = targetGallery.getBoundingClientRect();
+        const targetTop = rect.top + window.pageYOffset - navOffset;
+
+        window.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: 'smooth'
+        });
+      }, 40);
+    }
+
+    function closeGallery() {
+      const gd = document.getElementById("graphic-design");
+      const mg = document.getElementById("motion-graphics");
+      if (gd) gd.style.display = "block";
+      if (mg) mg.style.display = "block";
+
+      document.querySelectorAll(".gallery-page").forEach(function(g) {
+        g.style.display = "none";
+      });
+
+      // Smoothly scroll back to the section where the user clicked
+      setTimeout(function() {
+        const returnTarget = document.getElementById(activeGalleryOrigin) || gd;
+        if (returnTarget) {
+          const navbar = document.getElementById("main-nav");
+          const navOffset = navbar ? (navbar.offsetHeight + 20) : 85;
+          const rect = returnTarget.getBoundingClientRect();
+          const targetTop = rect.top + window.pageYOffset - navOffset;
+
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+          });
+        }
+      }, 40);
     }
 
     function openImage(img) {
@@ -1125,7 +1160,7 @@
 
         <!-- Commercial & Promotional Ads -->
         <div class="col-lg-4 col-md-6">
-          <div class="design-card cyber-design-card" onclick="openGallery('promo-gallery')">
+          <div class="design-card cyber-design-card" onclick="openGallery('promo-gallery', 'motion-graphics')">
             <div class="hud-corner top-left"></div>
             <div class="hud-corner bottom-right"></div>
             <video class="img-fluid" muted loop playsinline autoplay preload="metadata">
@@ -1142,7 +1177,7 @@
 
         <!-- Motion Design & VFX -->
         <div class="col-lg-4 col-md-6">
-          <div class="design-card cyber-design-card" onclick="openGallery('motion-gallery')">
+          <div class="design-card cyber-design-card" onclick="openGallery('motion-gallery', 'motion-graphics')">
             <div class="hud-corner top-left"></div>
             <div class="hud-corner bottom-right"></div>
             <video class="img-fluid" muted loop playsinline autoplay preload="metadata">
@@ -1159,7 +1194,7 @@
 
         <!-- Cinematic Edits -->
         <div class="col-lg-4 col-md-6">
-          <div class="design-card cyber-design-card" onclick="openGallery('cinematic-gallery')">
+          <div class="design-card cyber-design-card" onclick="openGallery('cinematic-gallery', 'motion-graphics')">
             <div class="hud-corner top-left"></div>
             <div class="hud-corner bottom-right"></div>
             <video class="img-fluid" muted loop playsinline autoplay preload="metadata">
